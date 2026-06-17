@@ -109,6 +109,119 @@ button {
   font-size: 1.45rem;
 }
 
+.recent-stats-panel {
+  padding: 16px;
+  border: 1px solid #cfdcd0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #eef5ee 0%, #f6faf2 100%);
+}
+
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #2f4f3c;
+}
+
+.recent-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric-item {
+  position: relative;
+  display: flex;
+  min-height: 76px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid #c8d9cb;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: help;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.metric-item:hover {
+  border-color: #4f7a60;
+  box-shadow: 0 4px 12px rgba(47, 104, 69, 0.1);
+}
+
+.metric-value-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metric-value {
+  color: #1f4a32;
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.metric-label {
+  color: #56685c;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e1ece3;
+  color: #3a6249;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.metric-tooltip {
+  position: absolute;
+  z-index: 100;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #17211d;
+  color: #f0f6f0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: 0 6px 20px rgba(23, 33, 29, 0.3);
+  pointer-events: none;
+}
+
+.metric-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: #17211d transparent transparent;
+}
+
 .workspace {
   display: grid;
   grid-template-columns: 390px minmax(0, 1fr);
@@ -486,8 +599,14 @@ textarea:focus {
     min-width: 0;
   }
 
-  .stats-grid {
+  .stats-grid,
+  .recent-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-tooltip {
+    width: 160px;
+    font-size: 0.72rem;
   }
 
   .field-pair,

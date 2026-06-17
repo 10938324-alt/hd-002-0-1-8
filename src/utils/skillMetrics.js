@@ -26,3 +26,29 @@ export function getRankingScore(skill) {
 export function getStatusLabel(status, options) {
   return options.find((item) => item.value === status)?.label || status;
 }
+
+export function getWeekStart() {
+  const now = new Date();
+  const day = now.getDay();
+  const diff = now.getDate() - day + (day === 0 ? -6 : 1);
+  const monday = new Date(now.setDate(diff));
+  monday.setHours(0, 0, 0, 0);
+  return monday;
+}
+
+export function getMonthStart() {
+  const now = new Date();
+  const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+  firstDay.setHours(0, 0, 0, 0);
+  return firstDay;
+}
+
+export function isWithinRange(dateStr, startDate) {
+  if (!dateStr) return false;
+  const date = new Date(dateStr);
+  return date >= startDate;
+}
+
+export function formatDate(date) {
+  return date.toISOString().slice(0, 10);
+}

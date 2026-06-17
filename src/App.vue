@@ -11,6 +11,7 @@ const {
   filters,
   filteredSkills,
   marketStats,
+  recentStats,
   rankings,
   selectedSkill,
   selectedSkillId,
@@ -25,7 +26,7 @@ const {
 
 <template>
   <main class="app-shell">
-    <MarketHeader :stats="marketStats" @reset-data="resetSkills" />
+    <MarketHeader :stats="marketStats" :recent-stats="recentStats" @reset-data="resetSkills" />
 
     <section class="workspace">
       <aside class="sidebar">

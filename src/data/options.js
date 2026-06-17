@@ -21,6 +21,7 @@ export const initialSkills = [
     contact: 'linzx@example.com',
     status: 'open',
     completedCount: 12,
+    completedDates: ['2026-05-12', '2026-05-15', '2026-05-20', '2026-05-28', '2026-06-03', '2026-06-08', '2026-06-16'],
     reviews: [
       { id: 'review-1', rating: 5, text: '很耐心，纠音细致，练习节奏舒服。', author: '阿宁', createdAt: '2026-05-18' },
       { id: 'review-2', rating: 5, text: '准备英文自我介绍很有帮助。', author: '许晨', createdAt: '2026-05-29' },
@@ -39,6 +40,7 @@ export const initialSkills = [
     contact: '微信 zhou-fix-88',
     status: 'matched',
     completedCount: 19,
+    completedDates: ['2026-04-10', '2026-04-18', '2026-05-05', '2026-05-12', '2026-05-20', '2026-05-28', '2026-06-05', '2026-06-15'],
     reviews: [
       { id: 'review-3', rating: 5, text: '帮我恢复了备份，还讲清楚了注意事项。', author: '小韩', createdAt: '2026-04-20' },
       { id: 'review-4', rating: 4, text: '处理很快，时间约得稍微紧。', author: 'Mia', createdAt: '2026-06-01' },
@@ -57,6 +59,7 @@ export const initialSkills = [
     contact: '电话 138-0000-2468',
     status: 'completed',
     completedCount: 27,
+    completedDates: ['2026-03-20', '2026-04-02', '2026-04-15', '2026-04-28', '2026-05-10', '2026-05-25', '2026-06-06', '2026-06-16'],
     reviews: [
       { id: 'review-5', rating: 5, text: '配方讲得很清楚，回家一次成功。', author: 'Grace', createdAt: '2026-05-11' },
       { id: 'review-6', rating: 5, text: '材料准备充分，过程安排很有条理。', author: '阿凯', createdAt: '2026-05-26' },
@@ -76,6 +79,7 @@ export const initialSkills = [
     contact: 'yeqing.photo@example.com',
     status: 'open',
     completedCount: 8,
+    completedDates: ['2026-06-05', '2026-06-15'],
     reviews: [
       { id: 'review-8', rating: 5, text: '终于知道怎么找光线和背景了。', author: '白露', createdAt: '2026-06-02' },
     ],
@@ -93,6 +97,7 @@ export const initialSkills = [
     contact: '微信 tang-fit',
     status: 'open',
     completedCount: 15,
+    completedDates: ['2026-04-28', '2026-05-08', '2026-05-18', '2026-05-30', '2026-06-10', '2026-06-17'],
     reviews: [
       { id: 'review-9', rating: 5, text: '动作纠正非常专业，计划能坚持。', author: 'Leo', createdAt: '2026-05-02' },
       { id: 'review-10', rating: 4, text: '建议明确，训练强度稍高。', author: '安安', createdAt: '2026-05-22' },

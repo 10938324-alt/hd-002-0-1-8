@@ -1,6 +1,6 @@
 import { computed, ref, watch } from 'vue';
 import { resetSkills as resetStoredSkills, loadSkills, saveSkills } from '../services/storageService';
-import { getRankingScore } from '../utils/skillMetrics';
+import { getRankingScore, getWeekStart, getMonthStart, isWithinRange, formatDate } from '../utils/skillMetrics';
 
 const emptyFilters = {
   category: '全部',
@@ -46,6 +46,35 @@ export function useSkillMarket() {
     return { total: skills.value.length, completed, open, reviews };
   });
 
+  const recentStats = computed(() => {
+    const weekStart = getWeekStart();
+    const monthStart = getMonthStart();
+
+    const newSkillsThisWeek = skills.value.filter((skill) =>
+      isWithinRange(skill.createdAt, weekStart)
+    ).length;
+
+    const completedThisWeek = skills.value.reduce((sum, skill) => {
+      const dates = skill.completedDates || [];
+      return sum + dates.filter((date) => isWithinRange(date, weekStart)).length;
+    }, 0);
+
+    const activeMatched = skills.value.filter((skill) => skill.status === 'matched').length;
+
+    const reviewsThisMonth = skills.value.reduce((sum, skill) => {
+      return sum + skill.reviews.filter((review) => isWithinRange(review.createdAt, monthStart)).length;
+    }, 0);
+
+    return {
+      newSkillsThisWeek,
+      completedThisWeek,
+      activeMatched,
+      reviewsThisMonth,
+      weekStartLabel: formatDate(weekStart),
+      monthStartLabel: formatDate(monthStart),
+    };
+  });
+
   function selectSkill(skillId) {
     selectedSkillId.value = skillId;
   }
@@ -56,6 +85,7 @@ export function useSkillMarket() {
       id: `skill-${Date.now()}`,
       status: 'open',
       completedCount: 0,
+      completedDates: [],
       reviews: [],
       createdAt: new Date().toISOString(),
     };
@@ -67,8 +97,14 @@ export function useSkillMarket() {
   function updateStatus(skillId, status) {
     skills.value = skills.value.map((skill) => {
       if (skill.id !== skillId) return skill;
-      const completedIncrement = status === 'completed' && skill.status !== 'completed' ? 1 : 0;
-      return { ...skill, status, completedCount: skill.completedCount + completedIncrement };
+      const wasNotCompleted = skill.status !== 'completed';
+      const isNowCompleted = status === 'completed';
+      const completedIncrement = isNowCompleted && wasNotCompleted ? 1 : 0;
+      const completedDates = skill.completedDates || [];
+      const newCompletedDates = isNowCompleted && wasNotCompleted
+        ? [...completedDates, formatDate(new Date())]
+        : completedDates;
+      return { ...skill, status, completedCount: skill.completedCount + completedIncrement, completedDates: newCompletedDates };
     });
   }
 
@@ -103,6 +139,7 @@ export function useSkillMarket() {
     filters,
     filteredSkills,
     marketStats,
+    recentStats,
     rankings,
     selectedSkill,
     selectedSkillId,
