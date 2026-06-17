@@ -40,28 +40,28 @@ export function useSkillMarket() {
   });
 
   const marketStats = computed(() => {
-    const completed = skills.value.reduce((sum, skill) => sum + skill.completedCount, 0);
-    const open = skills.value.filter((skill) => skill.status === 'open').length;
-    const reviews = skills.value.reduce((sum, skill) => sum + skill.reviews.length, 0);
-    return { total: skills.value.length, completed, open, reviews };
+    const completed = filteredSkills.value.reduce((sum, skill) => sum + skill.completedCount, 0);
+    const open = filteredSkills.value.filter((skill) => skill.status === 'open').length;
+    const reviews = filteredSkills.value.reduce((sum, skill) => sum + skill.reviews.length, 0);
+    return { total: filteredSkills.value.length, completed, open, reviews };
   });
 
   const recentStats = computed(() => {
     const weekStart = getWeekStart();
     const monthStart = getMonthStart();
 
-    const newSkillsThisWeek = skills.value.filter((skill) =>
+    const newSkillsThisWeek = filteredSkills.value.filter((skill) =>
       isWithinRange(skill.createdAt, weekStart)
     ).length;
 
-    const completedThisWeek = skills.value.reduce((sum, skill) => {
+    const completedThisWeek = filteredSkills.value.reduce((sum, skill) => {
       const dates = skill.completedDates || [];
       return sum + dates.filter((date) => isWithinRange(date, weekStart)).length;
     }, 0);
 
-    const activeMatched = skills.value.filter((skill) => skill.status === 'matched').length;
+    const activeMatched = filteredSkills.value.filter((skill) => skill.status === 'matched').length;
 
-    const reviewsThisMonth = skills.value.reduce((sum, skill) => {
+    const reviewsThisMonth = filteredSkills.value.reduce((sum, skill) => {
       return sum + skill.reviews.filter((review) => isWithinRange(review.createdAt, monthStart)).length;
     }, 0);
 

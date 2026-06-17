@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
 const props = defineProps({
   stats: {
@@ -24,7 +24,7 @@ function hideTooltip() {
   activeTooltip.value = null;
 }
 
-const metricConfig = [
+const metricConfig = computed(() => [
   {
     key: 'newSkillsThisWeek',
     label: '本周新增技能',
@@ -45,7 +45,7 @@ const metricConfig = [
     label: '本月新增评价',
     tooltip: `统计本月1日（${props.recentStats.monthStartLabel}）起新发布的评价数量。`,
   },
-];
+]);
 </script>
 
 <template>
